@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#103e39">
+<title>岩石超声波速分析 · 刘嘉伟</title>
+<meta name="description" content="刘嘉伟的工程编程作品。切换七条合成波形，查看首波识别、仪器延迟校正、Python 实现与自动验收。">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg width="39" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M1 18h7l4-8 5 20 6-27 5 21 4-9 3 3h4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>刘嘉伟</div><div class="right"><a href="#source">查看源码</a><button id="download"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>下载项目<span> ZIP</span></button></div></nav></header>
+<main class="wrap">
+<section class="intro">
+<div class="meta">工程编程作品 <i></i> Python 3.12 <i></i> 信号处理</div>
+<h1>岩石超声波速分析</h1>
+<p>波形上最高的峰，可能来自更晚到达的回波。怎样从含噪声的信号里找出最早到达的脉冲，计算试样受压前后的波速变化？</p>
+</section>
+<section class="visual" aria-label="交互式波形演示">
+<div class="trace">
+<div class="heading"><h2>超声波形</h2><strong>合成数据</strong></div>
+<div class="steps" id="steps" aria-label="切换试样及加载步"></div>
+<div class="plotbox" id="plot"></div>
+<div class="legend"><span>原始信号</span><span>首个匹配窗口</span><span>搜索区间外</span></div>
+</div>
+<div class="summary" aria-live="polite">
+<div id="which"></div>
+<div class="value" id="value"></div>
+<dl><div><dt>匹配起点</dt><dd id="idx"></dd></div><div><dt>校准后传播时间</dt><dd id="time"></dd></div><div><dt>当前长度</dt><dd id="length"></dd></div><div><dt>相对初始波速</dt><dd id="change"></dd></div></dl>
+<p id="explain"></p>
+</div></section>
+<details class="method"><summary>计算规则与异常处理</summary><div class="how">
+<p><b>定位脉冲</b>在给定范围内逐点移动模板。先去除直流偏置，跳过均方根小于 0.05 的窗口，再找第一个相关系数绝对值达到 0.97 的位置。这样可以识别反相波形。</p>
+<p><b>计算波速</b>将采样下标乘以 0.5 μs，扣除 2.5 μs 仪器延迟。用压缩后长度除以校准后的时间，换算成 m/s。每个试样单独选用首条有效记录作为基准。</p>
+<p><b>保留异常</b>如果没有信号通过筛选，或校正后的时间不大于零，程序标记异常，波速与变化率均留空。异常记录不影响后续基准的选取。</p>
+</div></details>
+<section id="source">
+<div class="heading"><h2>代码与数据</h2><label>选择文件<select id="filename" aria-label="选择源码文件"></select></label></div>
+<p class="desc" id="desc"></p>
+<div class="viewer">
+<div class="bar"><div class="tabs" id="tabs"></div><button class="copy" id="copy">复制内容</button></div>
+<pre id="screen" tabindex="0" aria-label="源文件内容"><code id="src"></code></pre></div>
+</section>
+<section class="checks">
+<div><h2>复现与验收</h2><p>解压项目，在项目目录下依次执行示例命令。仅使用 Python 标准库。验收程序逐行检查数值、记录顺序和异常状态。</p>
+<p class="note">本地 Python 3.12 测试通过，Dockerfile 尚未构建验证。</p></div>
+<div class="commands"><b>7 条记录通过验收　·　9 项测试通过</b><pre>python solution.py sample.json result.json
+python verify.py result.json
+python -m unittest -v test_task</pre></div>
+</section>
+</main>
+<footer class="wrap">刘嘉伟　<span>波形均为合成数据，页面按题设规则在浏览器中计算，Python 程序可独立运行。</span></footer>
+</body></html>

@@ -1,0 +1,58 @@
+[
+  {
+    "specimen": "R1",
+    "step": 0,
+    "status": "ok",
+    "index": 45,
+    "velocity_m_s": 5000,
+    "change_pct": 0
+  },
+  {
+    "specimen": "R1",
+    "step": 1,
+    "status": "ok",
+    "index": 43,
+    "velocity_m_s": 5250,
+    "change_pct": 5
+  },
+  {
+    "specimen": "R1",
+    "step": 2,
+    "status": "no_signal",
+    "index": null,
+    "velocity_m_s": null,
+    "change_pct": null
+  },
+  {
+    "specimen": "R1",
+    "step": 3,
+    "status": "ok",
+    "index": 49,
+    "velocity_m_s": 4500,
+    "change_pct": -10
+  },
+  {
+    "specimen": "R2",
+    "step": 0,
+    "status": "bad_time",
+    "index": 5,
+    "velocity_m_s": null,
+    "change_pct": null
+  },
+  {
+    "specimen": "R2",
+    "step": 1,
+    "status": "ok",
+    "index": 45,
+    "velocity_m_s": 3990,
+    "change_pct": 0
+  },
+  {
+    "specimen": "R2",
+    "step": 2,
+    "status": "ok",
+    "index": 55,
+    "velocity_m_s": 3176,
+    "change_pct": -20.401002506265662
+  }
+]
